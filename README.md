@@ -6,8 +6,8 @@ Application de suivi de nutrition, de génération de plans de repas et d'entra�
 
 ## L'Équipe
 - **Toi** (Lead & Product Owner)
-- **Hugues**
-- **Tristan**
+- **Hugues** (Backend / Fullstack)
+- **Tristan** (Infrastructure & DevOps)
 
 ---
 
@@ -17,7 +17,7 @@ Application de suivi de nutrition, de génération de plans de repas et d'entra�
 - **ORM** : Prisma
 - **Styling** : Tailwind CSS + Shadcn UI
 - **State Management** : Zustand
-- **Infrastructure** : Docker & Docker Compose
+- **Infrastructure** : Docker & Docker Compose (et bientôt Kubernetes !)
 
 ---
 
@@ -31,44 +31,45 @@ Le projet est entièrement dockerisé pour éviter les problèmes d'environnemen
 ### Installation
 1. Clone le dépôt :
    ```bash
-   git clone <URL_DU_REPO>
+   git clone https://github.com/Jond0/FitLife.git
    cd FitLife
    ```
 
-2. Lance la stack complète (Base de données + Application) :
+2. Prépare les variables d'environnement :
+   ```bash
+   cp .env.example .env
+   # édite .env si besoin avec tes tokens
+   ```
+
+3. Lance la stack complète (App + DB + Mealie) :
    ```bash
    docker compose up -d --build
    ```
 
-3. **C'est prêt !** 
-   L'application est disponible sur [http://localhost:3000](http://localhost:3000).
+4. **C'est prêt !** 
+   - **App** → [http://localhost:3000](http://localhost:3000)
+   - **Mealie (Nutrition)** → [http://localhost:9000](http://localhost:9000)
 
-> 💡 **Magie Docker** : Au lancement, la base de données PostgreSQL démarre, Prisma applique les migrations automatiquement, et un script peuple la base avec 20 recettes, des ingrédients et 15 exercices sportifs avec des images !
+> 💡 **Magie Docker** : Au lancement, la base de données PostgreSQL démarre, Prisma applique les migrations automatiquement, et un script peuple la base avec 20 recettes, des ingrédients et 15 exercices sportifs !
 
-### Commandes Utiles
+---
 
-- **Voir les logs de l'application :**
-  ```bash
-  docker compose logs -f app
-  ```
-- **Arrêter proprement le projet :**
-  ```bash
-  docker compose down
-  ```
-- **Réinitialiser la base de données (Danger) :**
-  ```bash
-  docker compose down -v
-  docker compose up -d --build
-  ```
+## 🚢 Pour Tristan (Kubernetes)
+
+Si tu souhaites contribuer sur la partie infra/K8s, voici le bon workflow :
+1. Crée tes branches sous le format : `feature/k8s-manifests`
+2. Place tes manifests dans le dossier `/k8s` à la racine du projet.
+3. 🔴 **CRITIQUE** : Ne jamais pusher de secrets K8s dans le repo (utilise SealedSecrets, SOPS ou un gestionnaire externe).
 
 ---
 
 ## 📁 Architecture du projet
 
-- `/src/app` : Les pages de l'application (Dashboard, Sport, Nutrition, Courses).
+- `/src/app` : Les pages de l'application.
 - `/src/components` : Les composants réutilisables et ceux de Shadcn UI (`/ui`).
-- `/src/store` : La gestion d'état Zustand (ex: `useSportStore.ts`).
+- `/src/store` : La gestion d'état Zustand.
 - `/prisma` : Le schéma de base de données (`schema.prisma`), les données initiales (`/data`) et le script de Seed (`seed.ts`).
-- `/scripts` : Scripts utilitaires (comme `sync-exercises.ts` pour récupérer la base de données complète des exercices).
+- `/k8s` : Les manifests Kubernetes (Gérés par Tristan).
+- `/scripts` : Scripts utilitaires (comme `sync-exercises.ts`).
 
 Bon code à tous ! 🚀
