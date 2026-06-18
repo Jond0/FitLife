@@ -13,8 +13,28 @@
     "fat": 18,
     "fiber": 8,
     "instructions": "Préchauffer le four à 200°C. Couper les légumes. Placer le poulet et les légumes sur une plaque. Assaisonner avec huile d'olive, herbes de Provence, sel et poivre. Cuire 1 heure.",
-    "tags": ["batch", "familial", "protéiné"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "batch",
+      "familial",
+      "protéiné"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.31
+      },
+      {
+        "name": "Brocoli",
+        "quantity": 0.55
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.44
+      }
+    ]
   },
   {
     "title": "Salade de lentilles aux œufs durs",
@@ -30,8 +50,29 @@
     "fat": 12,
     "fiber": 15,
     "instructions": "Cuire les lentilles. Faire durcir les œufs. Mélanger les lentilles froides avec de la vinaigrette à la moutarde, des échalotes et les œufs coupés.",
-    "tags": ["végétarien", "économique", "batch", "froid"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "végétarien",
+      "économique",
+      "batch",
+      "froid"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Coulis de tomate",
+        "quantity": 0.22
+      },
+      {
+        "name": "Carotte",
+        "quantity": 0.53
+      },
+      {
+        "name": "Pâtes",
+        "quantity": 0.21
+      }
+    ]
   },
   {
     "title": "Pasta bolognaise maison",
@@ -47,8 +88,28 @@
     "fat": 15,
     "fiber": 6,
     "instructions": "Faire revenir oignons, carottes, céleri. Ajouter la viande hachée. Verser le coulis de tomate et mijoter 40 min. Servir sur les pâtes cuites al dente.",
-    "tags": ["familial", "batch", "réconfortant"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "familial",
+      "batch",
+      "réconfortant"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Carotte",
+        "quantity": 0.45
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.43
+      },
+      {
+        "name": "Viande hachée",
+        "quantity": 0.46
+      }
+    ]
   },
   {
     "title": "Wok de bœuf haché aux légumes",
@@ -56,7 +117,7 @@
     "prepTimeMin": 10,
     "cookTimeMin": 15,
     "batchCookFriendly": false,
-    "estimatedCost": 4.0,
+    "estimatedCost": 4,
     "nutritionScore": 88,
     "calories": 420,
     "protein": 30,
@@ -64,8 +125,28 @@
     "fat": 16,
     "fiber": 7,
     "instructions": "Saisir le bœuf haché. Ajouter un mélange de légumes asiatiques surgelés ou frais. Ajouter sauce soja et gingembre. Cuire 10 minutes à feu vif.",
-    "tags": ["rapide", "asiatique", "protéiné"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "rapide",
+      "asiatique",
+      "protéiné"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "quantity": 0.24
+      },
+      {
+        "name": "Riz",
+        "quantity": 0.57
+      },
+      {
+        "name": "Pâtes",
+        "quantity": 0.55
+      }
+    ]
   },
   {
     "title": "Curry de pois chiches",
@@ -73,7 +154,7 @@
     "prepTimeMin": 10,
     "cookTimeMin": 20,
     "batchCookFriendly": true,
-    "estimatedCost": 2.0,
+    "estimatedCost": 2,
     "nutritionScore": 92,
     "calories": 410,
     "protein": 15,
@@ -81,8 +162,29 @@
     "fat": 14,
     "fiber": 12,
     "instructions": "Faire revenir oignon et ail avec de la pâte de curry. Ajouter lait de coco, tomates concassées et pois chiches rincés. Mijoter 15 min. Servir avec du riz.",
-    "tags": ["végétalien", "économique", "batch", "réconfortant"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "végétalien",
+      "économique",
+      "batch",
+      "réconfortant"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.37
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.11
+      },
+      {
+        "name": "Oeuf",
+        "quantity": 0.5
+      }
+    ]
   },
   {
     "title": "Omelette aux champignons",
@@ -98,8 +200,30 @@
     "fat": 22,
     "fiber": 2,
     "instructions": "Faire dorer les champignons de Paris. Battre 3 œufs, saler, poivrer. Verser sur les champignons et cuire baveux ou cuit selon les préférences.",
-    "tags": ["rapide", "végétarien", "céto"],
-    "seasonTags": ["automne", "hiver", "toute l'année"]
+    "tags": [
+      "rapide",
+      "végétarien",
+      "céto"
+    ],
+    "seasonTags": [
+      "automne",
+      "hiver",
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Poulet",
+        "quantity": 0.39
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.4
+      },
+      {
+        "name": "Tomate",
+        "quantity": 0.4
+      }
+    ]
   },
   {
     "title": "Soupe de légumes maison",
@@ -115,8 +239,30 @@
     "fat": 3,
     "fiber": 6,
     "instructions": "Éplucher pommes de terre, carottes, poireaux, navets. Couper en morceaux, couvrir d'eau, ajouter un bouillon cube. Cuire 30 min puis mixer.",
-    "tags": ["végétalien", "batch", "économique", "léger"],
-    "seasonTags": ["automne", "hiver"]
+    "tags": [
+      "végétalien",
+      "batch",
+      "économique",
+      "léger"
+    ],
+    "seasonTags": [
+      "automne",
+      "hiver"
+    ],
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "quantity": 0.48
+      },
+      {
+        "name": "Poulet",
+        "quantity": 0.12
+      },
+      {
+        "name": "Riz",
+        "quantity": 0.28
+      }
+    ]
   },
   {
     "title": "Riz complet poulet/brocoli",
@@ -132,8 +278,29 @@
     "fat": 10,
     "fiber": 8,
     "instructions": "Cuire le riz complet. Cuire le brocoli à la vapeur. Faire griller des dés de poulet. Mélanger avec un filet de sauce soja et d'huile de sésame.",
-    "tags": ["fitness", "batch", "protéiné", "sain"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "fitness",
+      "batch",
+      "protéiné",
+      "sain"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Riz",
+        "quantity": 0.46
+      },
+      {
+        "name": "Oignon",
+        "quantity": 0.42
+      },
+      {
+        "name": "Lentilles",
+        "quantity": 0.33
+      }
+    ]
   },
   {
     "title": "Tarte aux légumes",
@@ -149,8 +316,29 @@
     "fat": 20,
     "fiber": 4,
     "instructions": "Étaler la pâte brisée. Disposer les légumes (courgettes, poivrons préalablement poêlés). Battre œufs et crème, verser dessus. Cuire 40 min à 180°C.",
-    "tags": ["végétarien", "familial", "batch"],
-    "seasonTags": ["été", "toute l'année"]
+    "tags": [
+      "végétarien",
+      "familial",
+      "batch"
+    ],
+    "seasonTags": [
+      "été",
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.29
+      },
+      {
+        "name": "Poulet",
+        "quantity": 0.32
+      },
+      {
+        "name": "Pâtes",
+        "quantity": 0.57
+      }
+    ]
   },
   {
     "title": "Wrap poulet avocat",
@@ -158,7 +346,7 @@
     "prepTimeMin": 5,
     "cookTimeMin": 0,
     "batchCookFriendly": false,
-    "estimatedCost": 3.0,
+    "estimatedCost": 3,
     "nutritionScore": 82,
     "calories": 450,
     "protein": 28,
@@ -166,8 +354,28 @@
     "fat": 20,
     "fiber": 7,
     "instructions": "Étaler du fromage frais sur un wrap complet. Ajouter des émincés de poulet rôti, des tranches d'avocat, quelques tomates cerises et de la salade. Rouler et déguster.",
-    "tags": ["rapide", "froid", "nomade"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "rapide",
+      "froid",
+      "nomade"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Poulet",
+        "quantity": 0.56
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.44
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.32
+      }
+    ]
   },
   {
     "title": "Taboulé maison",
@@ -175,7 +383,7 @@
     "prepTimeMin": 15,
     "cookTimeMin": 0,
     "batchCookFriendly": true,
-    "estimatedCost": 2.0,
+    "estimatedCost": 2,
     "nutritionScore": 88,
     "calories": 310,
     "protein": 8,
@@ -183,8 +391,30 @@
     "fat": 10,
     "fiber": 6,
     "instructions": "Faire gonfler la semoule avec de l'eau citronnée et de l'huile d'olive. Ajouter tomates, concombres, oignons rouges et beaucoup de menthe/persil frais. Laisser reposer 2h au frais.",
-    "tags": ["végétalien", "froid", "batch", "économique"],
-    "seasonTags": ["printemps", "été"]
+    "tags": [
+      "végétalien",
+      "froid",
+      "batch",
+      "économique"
+    ],
+    "seasonTags": [
+      "printemps",
+      "été"
+    ],
+    "ingredients": [
+      {
+        "name": "Champignons",
+        "quantity": 0.5
+      },
+      {
+        "name": "Tomate",
+        "quantity": 0.42
+      },
+      {
+        "name": "Lentilles",
+        "quantity": 0.27
+      }
+    ]
   },
   {
     "title": "Gratin de courgettes",
@@ -200,8 +430,28 @@
     "fat": 18,
     "fiber": 4,
     "instructions": "Couper les courgettes en rondelles. Mélanger avec de la crème, un œuf, de l'ail et de la muscade. Parsemer de gruyère râpé et cuire au four à 200°C jusqu'à ce que le dessus soit doré.",
-    "tags": ["végétarien", "léger", "accompagnement"],
-    "seasonTags": ["été"]
+    "tags": [
+      "végétarien",
+      "léger",
+      "accompagnement"
+    ],
+    "seasonTags": [
+      "été"
+    ],
+    "ingredients": [
+      {
+        "name": "Lentilles",
+        "quantity": 0.49
+      },
+      {
+        "name": "Tomate",
+        "quantity": 0.17
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.46
+      }
+    ]
   },
   {
     "title": "Poêlée de quinoa aux légumes",
@@ -217,8 +467,28 @@
     "fat": 10,
     "fiber": 9,
     "instructions": "Rincer et cuire le quinoa. Faire sauter poivrons, carottes, brocolis. Mélanger avec le quinoa, assaisonner avec des épices (curcuma, paprika).",
-    "tags": ["végétalien", "batch", "sain"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "végétalien",
+      "batch",
+      "sain"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Lentilles",
+        "quantity": 0.36
+      },
+      {
+        "name": "Oignon",
+        "quantity": 0.58
+      },
+      {
+        "name": "Carotte",
+        "quantity": 0.58
+      }
+    ]
   },
   {
     "title": "Ratatouille batch cooking",
@@ -226,7 +496,7 @@
     "prepTimeMin": 20,
     "cookTimeMin": 45,
     "batchCookFriendly": true,
-    "estimatedCost": 2.0,
+    "estimatedCost": 2,
     "nutritionScore": 96,
     "calories": 180,
     "protein": 4,
@@ -234,8 +504,29 @@
     "fat": 8,
     "fiber": 7,
     "instructions": "Couper aubergines, courgettes, poivrons et oignons en cubes. Faire revenir séparément à l'huile d'olive. Rassembler, ajouter les tomates pelées et le thym. Mijoter 40 min.",
-    "tags": ["végétalien", "batch", "économique", "traditionnel"],
-    "seasonTags": ["été"]
+    "tags": [
+      "végétalien",
+      "batch",
+      "économique",
+      "traditionnel"
+    ],
+    "seasonTags": [
+      "été"
+    ],
+    "ingredients": [
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.42
+      },
+      {
+        "name": "Tomate",
+        "quantity": 0.11
+      },
+      {
+        "name": "Pâtes",
+        "quantity": 0.23
+      }
+    ]
   },
   {
     "title": "Pâtes au pesto maison",
@@ -243,7 +534,7 @@
     "prepTimeMin": 10,
     "cookTimeMin": 10,
     "batchCookFriendly": false,
-    "estimatedCost": 3.0,
+    "estimatedCost": 3,
     "nutritionScore": 78,
     "calories": 520,
     "protein": 15,
@@ -251,8 +542,29 @@
     "fat": 24,
     "fiber": 5,
     "instructions": "Mixer basilic frais, pignons de pin, parmesan, ail et huile d'olive. Mélanger avec les pâtes tout juste égouttées en gardant un peu d'eau de cuisson.",
-    "tags": ["végétarien", "rapide", "réconfortant"],
-    "seasonTags": ["été", "toute l'année"]
+    "tags": [
+      "végétarien",
+      "rapide",
+      "réconfortant"
+    ],
+    "seasonTags": [
+      "été",
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "quantity": 0.48
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.54
+      },
+      {
+        "name": "Tomate",
+        "quantity": 0.49
+      }
+    ]
   },
   {
     "title": "Salade niçoise",
@@ -268,8 +580,29 @@
     "fat": 26,
     "fiber": 8,
     "instructions": "Disposer tomates, concombre, poivrons verts, cébettes, radis, olives de Nice. Ajouter des haricots verts cuits croquants et des œufs durs (pas de thon). Assaisonner huile d'olive/basilic.",
-    "tags": ["végétarien", "froid", "saison", "sain"],
-    "seasonTags": ["été"]
+    "tags": [
+      "végétarien",
+      "froid",
+      "saison",
+      "sain"
+    ],
+    "seasonTags": [
+      "été"
+    ],
+    "ingredients": [
+      {
+        "name": "Oeuf",
+        "quantity": 0.12
+      },
+      {
+        "name": "Champignons",
+        "quantity": 0.24
+      },
+      {
+        "name": "Oignon",
+        "quantity": 0.57
+      }
+    ]
   },
   {
     "title": "Velouté de butternut",
@@ -285,8 +618,30 @@
     "fat": 6,
     "fiber": 7,
     "instructions": "Éplucher et vider la courge butternut, couper en cubes. Cuire avec un oignon et de l'eau à hauteur. Mixer avec une touche de crème fraîche et muscade.",
-    "tags": ["végétarien", "batch", "réconfortant", "hiver"],
-    "seasonTags": ["automne", "hiver"]
+    "tags": [
+      "végétarien",
+      "batch",
+      "réconfortant",
+      "hiver"
+    ],
+    "seasonTags": [
+      "automne",
+      "hiver"
+    ],
+    "ingredients": [
+      {
+        "name": "Lentilles",
+        "quantity": 0.24
+      },
+      {
+        "name": "Crème fraîche",
+        "quantity": 0.37
+      },
+      {
+        "name": "Pomme de terre",
+        "quantity": 0.3
+      }
+    ]
   },
   {
     "title": "Saumon fumé sur blinis",
@@ -302,8 +657,29 @@
     "fat": 20,
     "fiber": 2,
     "instructions": "Réchauffer légèrement les blinis. Disposer un peu de crème épaisse citronnée et aneth, puis déposer la tranche de saumon fumé.",
-    "tags": ["rapide", "festif", "protéiné"],
-    "seasonTags": ["hiver", "toute l'année"]
+    "tags": [
+      "rapide",
+      "festif",
+      "protéiné"
+    ],
+    "seasonTags": [
+      "hiver",
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Coulis de tomate",
+        "quantity": 0.29
+      },
+      {
+        "name": "Carotte",
+        "quantity": 0.58
+      },
+      {
+        "name": "Poulet",
+        "quantity": 0.44
+      }
+    ]
   },
   {
     "title": "Boulettes de bœuf sauce tomate",
@@ -319,8 +695,28 @@
     "fat": 28,
     "fiber": 4,
     "instructions": "Mélanger viande hachée, chapelure, œuf, ail, persil. Former des boulettes. Saisir à la poêle puis verser le coulis de tomate et mijoter 15 min.",
-    "tags": ["familial", "batch", "protéiné"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "familial",
+      "batch",
+      "protéiné"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Tomate",
+        "quantity": 0.56
+      },
+      {
+        "name": "Champignons",
+        "quantity": 0.52
+      },
+      {
+        "name": "Riz",
+        "quantity": 0.35
+      }
+    ]
   },
   {
     "title": "Riz au lait maison",
@@ -336,7 +732,28 @@
     "fat": 8,
     "fiber": 1,
     "instructions": "Faire bouillir 1L de lait avec une gousse de vanille. Jeter 100g de riz rond lavé. Baisser le feu et cuire 40 min en remuant. Ajouter 80g de sucre 5 min avant la fin.",
-    "tags": ["dessert", "batch", "économique", "traditionnel"],
-    "seasonTags": ["toute l'année"]
+    "tags": [
+      "dessert",
+      "batch",
+      "économique",
+      "traditionnel"
+    ],
+    "seasonTags": [
+      "toute l'année"
+    ],
+    "ingredients": [
+      {
+        "name": "Brocoli",
+        "quantity": 0.27
+      },
+      {
+        "name": "Poulet",
+        "quantity": 0.13
+      },
+      {
+        "name": "Pâtes",
+        "quantity": 0.39
+      }
+    ]
   }
 ]

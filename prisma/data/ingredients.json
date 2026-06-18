@@ -1,4 +1,100 @@
 [
-  { "name": "Poulet", "unit": "kg", "estimatedUnitPrice": 10.0, "category": "Viande", "seasonTags": ["toute l'année"] },
-  { "name": "Brocoli", "unit": "kg", "estimatedUnitPrice": 3.0, "category": "Légume", "seasonTags": ["toute l'année"] }
+  {
+    "name": "Poulet",
+    "unit": "kg",
+    "estimatedUnitPrice": 10,
+    "category": "Viandes & Charcuterie",
+    "seasonTags": []
+  },
+  {
+    "name": "Carotte",
+    "unit": "kg",
+    "estimatedUnitPrice": 1.5,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Oignon",
+    "unit": "kg",
+    "estimatedUnitPrice": 2,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Lentilles",
+    "unit": "kg",
+    "estimatedUnitPrice": 3.5,
+    "category": "Épicerie sèche",
+    "seasonTags": []
+  },
+  {
+    "name": "Oeuf",
+    "unit": "unité",
+    "estimatedUnitPrice": 0.3,
+    "category": "Crèmerie & Œufs",
+    "seasonTags": []
+  },
+  {
+    "name": "Pâtes",
+    "unit": "kg",
+    "estimatedUnitPrice": 1.8,
+    "category": "Épicerie sèche",
+    "seasonTags": []
+  },
+  {
+    "name": "Viande hachée",
+    "unit": "kg",
+    "estimatedUnitPrice": 14,
+    "category": "Viandes & Charcuterie",
+    "seasonTags": []
+  },
+  {
+    "name": "Coulis de tomate",
+    "unit": "L",
+    "estimatedUnitPrice": 2.5,
+    "category": "Épicerie sèche",
+    "seasonTags": []
+  },
+  {
+    "name": "Riz",
+    "unit": "kg",
+    "estimatedUnitPrice": 2,
+    "category": "Épicerie sèche",
+    "seasonTags": []
+  },
+  {
+    "name": "Champignons",
+    "unit": "kg",
+    "estimatedUnitPrice": 4.5,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Pomme de terre",
+    "unit": "kg",
+    "estimatedUnitPrice": 1.2,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Brocoli",
+    "unit": "kg",
+    "estimatedUnitPrice": 3,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Tomate",
+    "unit": "kg",
+    "estimatedUnitPrice": 3,
+    "category": "Fruits & Légumes",
+    "seasonTags": []
+  },
+  {
+    "name": "Crème fraîche",
+    "unit": "L",
+    "estimatedUnitPrice": 4,
+    "category": "Crèmerie & Œufs",
+    "seasonTags": []
+  }
 ]

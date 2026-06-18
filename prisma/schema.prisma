@@ -108,8 +108,21 @@ model Recipe {
   tags              String[]
   seasonTags        String[]
 
+  ingredients   RecipeIngredient[]
   mealPlanItems MealPlanItem[]
   favoritedBy   RecipeFavorite[]
+}
+
+model RecipeIngredient {
+  id           String @id @default(cuid())
+  recipeId     String
+  ingredientId String
+  quantity     Float
+
+  recipe     Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  @@unique([recipeId, ingredientId])
 }
 
 model RecipeFavorite {
@@ -155,6 +168,8 @@ model Ingredient {
   estimatedUnitPrice Float
   category           String
   seasonTags         String[]
+
+  recipes            RecipeIngredient[]
 }
 
 model ShoppingList {
@@ -170,16 +185,17 @@ model ShoppingList {
 }
 
 model ShoppingListItem {
-  id             String  @id @default(cuid())
+  id             String       @id @default(cuid())
   shoppingListId String
   ingredientName String
   quantity       Float
   unit           String
   estimatedCost  Float
   category       String
-  checked        Boolean @default(false)
+  checked        Boolean      @default(false)
+  recipeNames    String[]     @default([])
 
-  shoppingList ShoppingList @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+  shoppingList   ShoppingList @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
 }
 
 model SupplementRecommendation {
