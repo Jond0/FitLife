@@ -1,0 +1,204 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id                            String   @id @default(cuid())
+  name                          String
+  age                           Int
+  heightCm                      Float
+  weightKg                      Float
+  goal                          String
+  level                         String
+  availableDaysPerWeek          Int
+  workoutDurationMin            Int
+  equipment                     String[]
+  weeklyBudget                  Float
+  foodPreferences               String[]
+  fishExceptionSmokedSalmonOnly Boolean  @default(false)
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+
+  dailyConditions           DailyCondition[]
+  workoutPlans              WorkoutPlan[]
+  workoutSessions           WorkoutSession[]
+  mealPlans                 MealPlan[]
+  shoppingLists             ShoppingList[]
+  supplementRecommendations SupplementRecommendation[]
+  integrationSettings       IntegrationSetting[]
+  favoriteRecipes           RecipeFavorite[]
+}
+
+model DailyCondition {
+  id                    String   @id @default(cuid())
+  profileId             String
+  date                  DateTime @default(now())
+  energyLevel           Int // 1 to 5
+  fatigueLevel          Int // 1 to 5
+  sorenessLevel         Int // 1 to 5
+  painArea              String?
+  note                  String?
+  recommendedAdjustment String?
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model WorkoutPlan {
+  id        String   @id @default(cuid())
+  profileId String
+  weekStart DateTime
+  status    String   @default("active") // active, completed
+
+  profile  Profile          @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  sessions WorkoutSession[]
+}
+
+model WorkoutSession {
+  id            String   @id @default(cuid())
+  profileId     String
+  workoutPlanId String?
+  date          DateTime
+  type          String
+  title         String
+  durationMin   Int
+  intensity     String
+  rpe           Int? // Rate of Perceived Exertion
+  completed     Boolean  @default(false)
+  notes         String?
+
+  profile     Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  workoutPlan WorkoutPlan? @relation(fields: [workoutPlanId], references: [id], onDelete: SetNull)
+}
+
+model Exercise {
+  id           String   @id @default(cuid())
+  name         String
+  category     String
+  difficulty   String
+  equipment    String[]
+  bodyAreas    String[]
+  instructions String?
+  videoUrl     String?
+  images       String[]
+  source       String?
+}
+
+model Recipe {
+  id                String   @id @default(cuid())
+  title             String
+  sourceUrl         String?
+  servings          Int
+  prepTimeMin       Int?
+  cookTimeMin       Int?
+  batchCookFriendly Boolean  @default(false)
+  estimatedCost     Float?
+  nutritionScore    Int?
+  calories          Int?
+  protein           Int?
+  carbs             Int?
+  fat               Int?
+  fiber             Int?
+  instructions      String?
+  tags              String[]
+  seasonTags        String[]
+
+  mealPlanItems MealPlanItem[]
+  favoritedBy   RecipeFavorite[]
+}
+
+model RecipeFavorite {
+  id        String   @id @default(cuid())
+  profileId String
+  recipeId  String
+  createdAt DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  recipe  Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, recipeId])
+}
+
+model MealPlan {
+  id                 String   @id @default(cuid())
+  profileId          String
+  weekStart          DateTime
+  totalEstimatedCost Float    @default(0)
+  budgetDelta        Float    @default(0)
+  overBudget         Boolean  @default(false)
+
+  profile Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  items   MealPlanItem[]
+}
+
+model MealPlanItem {
+  id         String @id @default(cuid())
+  mealPlanId String
+  dayOfWeek  Int
+  mealType   String // breakfast, lunch, dinner, snack
+  recipeId   String
+  servings   Int
+
+  mealPlan MealPlan @relation(fields: [mealPlanId], references: [id], onDelete: Cascade)
+  recipe   Recipe   @relation(fields: [recipeId], references: [id], onDelete: Restrict)
+}
+
+model Ingredient {
+  id                 String   @id @default(cuid())
+  name               String
+  unit               String
+  estimatedUnitPrice Float
+  category           String
+  seasonTags         String[]
+}
+
+model ShoppingList {
+  id                 String   @id @default(cuid())
+  profileId          String
+  weekStart          DateTime
+  totalEstimatedCost Float    @default(0)
+  budgetDelta        Float    @default(0)
+  overBudget         Boolean  @default(false)
+
+  profile Profile            @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  items   ShoppingListItem[]
+}
+
+model ShoppingListItem {
+  id             String  @id @default(cuid())
+  shoppingListId String
+  ingredientName String
+  quantity       Float
+  unit           String
+  estimatedCost  Float
+  category       String
+  checked        Boolean @default(false)
+
+  shoppingList ShoppingList @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+}
+
+model SupplementRecommendation {
+  id        String  @id @default(cuid())
+  profileId String
+  type      String
+  reason    String
+  caution   String?
+  active    Boolean @default(true)
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model IntegrationSetting {
+  id         String  @id @default(cuid())
+  profileId  String
+  provider   String
+  enabled    Boolean @default(false)
+  configJson String?
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}

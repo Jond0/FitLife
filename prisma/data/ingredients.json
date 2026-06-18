@@ -1,0 +1,4 @@
+[
+  { "name": "Poulet", "unit": "kg", "estimatedUnitPrice": 10.0, "category": "Viande", "seasonTags": ["toute l'année"] },
+  { "name": "Brocoli", "unit": "kg", "estimatedUnitPrice": 3.0, "category": "Légume", "seasonTags": ["toute l'année"] }
+]
