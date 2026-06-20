@@ -67,11 +67,32 @@ async function main() {
         level: "intermediate",
         availableDaysPerWeek: 4,
         workoutDurationMin: 45,
-        equipment: ["dumbbell", "pullup_bar"],
-        weeklyBudget: 60,
-        foodPreferences: ["omnivore"],
+        defaultSessionTime: 45,
+        equipment: ["dumbbells", "bench"],
+        weeklyBudget: 50,
+        foodPreferences: ["high_protein"],
+        dietaryExclusions: ["Lactose"],
+        targetWeight: 80,
+        targetDate: new Date(new Date().setMonth(new Date().getMonth() + 3)),
       }
     })
+    
+    // Seed weight history
+    const pastDates = [
+      new Date(new Date().setDate(new Date().getDate() - 30)),
+      new Date(new Date().setDate(new Date().getDate() - 20)),
+      new Date(new Date().setDate(new Date().getDate() - 10)),
+    ]
+    
+    for (let i = 0; i < pastDates.length; i++) {
+      await prisma.weightEntry.create({
+        data: {
+          profileId: profile.id,
+          date: pastDates[i],
+          weightKg: 73 + (i * 0.5) // Simulation d'une prise de masse
+        }
+      })
+    }
     console.log(`👤 Created default profile: Admin`)
   }
 

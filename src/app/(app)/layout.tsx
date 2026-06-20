@@ -12,6 +12,7 @@ const navItems = [
   { href: "/sport", icon: Dumbbell, label: "Sport" },
   { href: "/nutrition", icon: Utensils, label: "Nutrition" },
   { href: "/courses", icon: ShoppingCart, label: "Courses" },
+  { href: "/profil", icon: User, label: "Profil" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {

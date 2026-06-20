@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Dumbbell, Flame, CheckCircle, Activity, Timer, Play, Check, VideoOff } from "lucide-react";
+import { Dumbbell, Flame, CheckCircle, Activity, Timer, Play, Check, Maximize2 } from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useSportStore } from "@/store/useSportStore";
 import { getExercises } from "@/app/actions/sport";
 import { Badge } from "@/components/ui/badge";
+import { SessionPlayer } from "@/components/sport/SessionPlayer";
 
 const getYoutubeId = (url: string) => {
   if (!url) return null;
@@ -23,17 +24,19 @@ export default function SportPage() {
     energyLevel, setEnergyLevel, 
     pain, setPain, 
     sessionAdapted, setSessionAdapted, 
-    sessionStarted, setSessionStarted 
+    sessionStarted, setSessionStarted,
+    availableTime, setAvailableTime,
+    sessionDetails, setSessionDetails
   } = useSportStore();
   
   const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [completedExercises, setCompletedExercises] = useState<number[]>([]);
   const [dbExercises, setDbExercises] = useState<any[]>([]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    // On fetch tout et on mélangera côté client
     getExercises().then(setDbExercises);
   }, []);
 
@@ -45,13 +48,14 @@ export default function SportPage() {
       const res = await fetch("/api/daily-condition", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ energyLevel, painArea: pain })
+        body: JSON.stringify({ energyLevel, painArea: pain, availableTime })
       });
       const data = await res.json();
       
       if (data.success) {
         toast.success(data.message);
         setSessionAdapted(true);
+        setSessionDetails(data);
       } else {
         toast.error("Erreur lors de l'adaptation de la séance.");
       }
@@ -67,8 +71,29 @@ export default function SportPage() {
     toast("C'est parti ! Bonne séance 💪");
   };
 
-  const handleEndSession = () => {
+  const handleEndSession = async () => {
     setSessionStarted(false);
+    
+    // Save to history automatically
+    if (sessionDetails) {
+      try {
+        await fetch("/api/workout-sessions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            profileId: "dummy-id", // En production, utiliser le vrai profil
+            type: sessionDetails.title,
+            durationMin: sessionDetails.durationMin,
+            intensity: sessionDetails.intensity,
+            rpe: 7, // Exemple, on pourrait demander le RPE à la fin
+            completed: true
+          })
+        });
+      } catch (e) {
+        console.error("Failed to save session history");
+      }
+    }
+    
     setCompletedExercises([]);
     toast.success("Félicitations ! Séance terminée. 🎉");
   };
@@ -79,53 +104,34 @@ export default function SportPage() {
     );
   };
 
-  const getRandomExercises = (exercises: any[], category: string, min: number, max: number) => {
-    const filtered = exercises.filter(e => e.category === category);
-    const count = Math.floor(Math.random() * (max - min + 1)) + min;
-    return filtered.sort(() => 0.5 - Math.random()).slice(0, count);
-  };
+  // Determine display properties
+  const displayTitle = sessionDetails?.title || (sessionAdapted ? "Séance Adaptée" : "Full Body - Force & Hypertrophie");
+  const displayDuration = sessionDetails?.durationMin || availableTime || 45;
+  const displayIntensity = sessionDetails?.intensity || (sessionAdapted ? "Modérée" : "Haute");
+  const displayExercises = sessionDetails?.exercises || dbExercises.slice(0, 6);
 
-  // Logique d'affichage
-  let displayExercises: any[] = [];
-  if (dbExercises.length > 0) {
-    if (sessionAdapted) {
-      // Séance adaptée: 4 à 6 exos de mobilité/gainage
-      const mob = getRandomExercises(dbExercises, "Mobilité", 3, 4);
-      const core = getRandomExercises(dbExercises, "Gainage", 1, 2);
-      displayExercises = [...mob, ...core];
-    } else {
-      // Séance normale: 6 à 8 exos de musculation
-      const upper = getRandomExercises(dbExercises, "Renforcement Haut", 3, 4);
-      const lower = getRandomExercises(dbExercises, "Renforcement Bas", 2, 3);
-      const core = getRandomExercises(dbExercises, "Gainage", 1, 1);
-      displayExercises = [...upper, ...lower, ...core];
-      if (displayExercises.length === 0) {
-         // Fallback si la db n'est pas encore parfaite
-         displayExercises = dbExercises.slice(0, 6);
-      }
-    }
-  }
-
-  // Fallback si la base de données est vide
-  if (displayExercises.length === 0) {
-    displayExercises = sessionAdapted ? [
-      { name: "Étirements dos", reps: "3x 45s", images: ["/exercises/stretching.png"] },
-      { name: "Mobilité épaules", reps: "3x 12", images: ["/exercises/stretching.png"] },
-      { name: "Gainage statique", reps: "3x 30s", images: [] }
-    ] : [
-      { name: "Pompes", reps: "4x 12", videoUrl: "https://www.youtube.com/watch?v=IODxDxX7oi4" },
-      { name: "Squats", reps: "4x 15", videoUrl: "https://www.youtube.com/watch?v=dCHLUtf--pg" }
-    ];
+  if (isFullscreen && sessionStarted) {
+    return (
+      <SessionPlayer 
+        exercises={displayExercises} 
+        onClose={() => setIsFullscreen(false)} 
+        onComplete={handleEndSession} 
+      />
+    );
   }
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Sport</h1>
-      <p className="text-muted-foreground">Planning adaptatif et séances de la semaine.</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Sport</h1>
+          <p className="text-muted-foreground">Planning adaptatif et séances de la semaine.</p>
+        </div>
+      </div>
       
       <div className="grid gap-6 md:grid-cols-2">
         {/* Séance du jour */}
-        <Card>
+        <Card className="flex flex-col">
           <CardHeader>
             <div className="flex justify-between items-start">
               <div>
@@ -134,32 +140,34 @@ export default function SportPage() {
                   {sessionStarted ? "Séance en cours" : "Séance du jour"}
                 </CardTitle>
                 <CardDescription className="mt-1">
-                  {sessionAdapted ? "Séance de récupération active" : "Full Body - Force & Hypertrophie"}
+                  {displayTitle}
                 </CardDescription>
               </div>
               {sessionAdapted && (
                 <Badge variant="secondary" className="bg-yellow-500/10 text-yellow-600 border-yellow-500/20">
-                  Séance adaptée
+                  Adaptée
                 </Badge>
               )}
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 flex-1">
             <div className="flex gap-4 text-sm text-muted-foreground">
               <div className="flex items-center gap-1">
                 <Timer className="h-4 w-4" />
-                {sessionAdapted ? "20-30 min" : "45-60 min"}
+                ~{displayDuration} min
               </div>
               <div className="flex items-center gap-1">
                 <Flame className="h-4 w-4" />
-                {sessionAdapted ? "Faible intensité" : "Haute intensité"}
+                {displayIntensity}
               </div>
             </div>
             
             <div className="space-y-3">
               <h4 className="font-medium text-sm">Exercices ({displayExercises.length}) :</h4>
               <ul className="text-sm space-y-4">
-                {displayExercises.map((exo, index) => {
+                {displayExercises.length === 0 ? (
+                  <p className="text-muted-foreground italic text-xs">Veuillez adapter la séance ou attendre le chargement.</p>
+                ) : displayExercises.map((exo: any, index: number) => {
                   const isDone = completedExercises.includes(index);
                   const videoId = getYoutubeId(exo.videoUrl);
 
@@ -204,8 +212,8 @@ export default function SportPage() {
                           ))}
                         </div>
                       ) : sessionStarted && !isDone && (
-                        <div className="w-full h-24 mt-2 rounded-md border border-dashed flex flex-col items-center justify-center bg-muted/30">
-                          <span className="text-muted-foreground text-xs">Aucune image disponible</span>
+                        <div className="w-full h-16 mt-2 rounded-md border border-dashed flex flex-col items-center justify-center bg-muted/30">
+                          <span className="text-muted-foreground text-xs">{exo.videoUrl ? `Vidéo YouTube dispo` : 'Aucune vidéo disponible'}</span>
                         </div>
                       )}
 
@@ -220,15 +228,20 @@ export default function SportPage() {
               </ul>
             </div>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="flex gap-2">
             {!sessionStarted ? (
               <Button className="w-full" onClick={handleStartSession}>
                 <Play className="h-4 w-4 mr-2" /> Démarrer la séance
               </Button>
             ) : (
-              <Button className="w-full bg-green-600 hover:bg-green-700 text-white" onClick={handleEndSession}>
-                Terminer la séance
-              </Button>
+              <>
+                <Button variant="outline" className="flex-1" onClick={() => setIsFullscreen(true)}>
+                  <Maximize2 className="h-4 w-4 mr-2" /> Plein Écran
+                </Button>
+                <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white" onClick={handleEndSession}>
+                  Terminer la séance
+                </Button>
+              </>
             )}
           </CardFooter>
         </Card>
@@ -274,6 +287,21 @@ export default function SportPage() {
                     <SelectItem value="genou">Genou</SelectItem>
                     <SelectItem value="dos">Dos</SelectItem>
                     <SelectItem value="epaule">Épaule</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-3">
+                <Label>Temps disponible aujourd'hui</Label>
+                <Select value={String(availableTime)} onValueChange={(val) => setAvailableTime(Number(val))} disabled={sessionStarted}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Temps disponible" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="20">20 min (Express)</SelectItem>
+                    <SelectItem value="30">30 min (Court)</SelectItem>
+                    <SelectItem value="45">45 min (Standard)</SelectItem>
+                    <SelectItem value="60">60 min+ (Complet)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

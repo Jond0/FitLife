@@ -11,6 +11,9 @@ import { useEffect, useState, useMemo } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
+import { RecipeDetail } from "@/components/nutrition/RecipeDetail";
+import { RecipeForm } from "@/components/nutrition/RecipeForm";
+
 export default function NutritionPage() {
   const [mealieRecipes, setMealieRecipes] = useState<any[]>([]);
   const [mealieError, setMealieError] = useState<string | null>(null);
@@ -19,25 +22,27 @@ export default function NutritionPage() {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
+  const loadData = async () => {
+    // Load Mealie
+    fetchMealieRecipes().then(res => {
+      if (res.success) setMealieRecipes(res.items);
+      else setMealieError(res.error || "Erreur");
+    });
+
+    // Load DB Recipes
+    const prof = await getDefaultProfile();
+    if (prof) {
+      setProfileId(prof.id);
+      const recipes = await getRecipes(prof.id);
+      setDbRecipes(recipes);
+      const favs = await getFavoriteRecipeIds(prof.id);
+      setFavoriteIds(favs);
+    }
+  }
 
   useEffect(() => {
-    async function loadData() {
-      // Load Mealie
-      fetchMealieRecipes().then(res => {
-        if (res.success) setMealieRecipes(res.items);
-        else setMealieError(res.error || "Erreur");
-      });
-
-      // Load DB Recipes
-      const prof = await getDefaultProfile();
-      if (prof) {
-        setProfileId(prof.id);
-        const recipes = await getRecipes();
-        setDbRecipes(recipes);
-        const favs = await getFavoriteRecipeIds(prof.id);
-        setFavoriteIds(favs);
-      }
-    }
     loadData();
   }, []);
 
@@ -63,51 +68,34 @@ export default function NutritionPage() {
       <li key={recipe.id} className="flex justify-between items-center border-b pb-4 last:border-0 last:pb-0">
         <div className="flex-1 pr-4">
           <div className="flex items-center gap-2">
-            <div className="font-medium">{recipe.title}</div>
+            <div className="font-medium text-lg">{recipe.title}</div>
             <button onClick={(e) => handleToggleFavorite(recipe.id, e)} className="text-muted-foreground hover:text-red-500 transition-colors">
-              <Heart className={`h-4 w-4 ${isFav ? 'fill-red-500 text-red-500' : ''}`} />
+              <Heart className={`h-5 w-5 ${isFav ? 'fill-red-500 text-red-500' : ''}`} />
             </button>
           </div>
-          <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-1">
-            <span className="bg-muted px-2 py-0.5 rounded-full">{recipe.calories || '?'} kcal</span>
+          <div className="text-xs text-muted-foreground mt-1.5 flex flex-wrap gap-2">
+            <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">{recipe.calories || '?'} kcal</span>
             <span className="bg-muted px-2 py-0.5 rounded-full">{recipe.protein || '?'}g P</span>
             <span className="bg-muted px-2 py-0.5 rounded-full">{recipe.carbs || '?'}g G</span>
             <span className="bg-muted px-2 py-0.5 rounded-full">{recipe.fat || '?'}g L</span>
           </div>
-          <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-1 text-primary/70">
-            {recipe.tags.map((t: string) => <span key={t}>#{t}</span>)}
-          </div>
+          {recipe.tags && recipe.tags.length > 0 && (
+            <div className="text-xs text-muted-foreground mt-2 flex flex-wrap gap-1 text-primary/70 font-medium">
+              {recipe.tags.map((t: string) => <span key={t}>#{t}</span>)}
+            </div>
+          )}
         </div>
         <Dialog>
-          <DialogTrigger className="inline-flex flex-shrink-0 items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-3">
-            Voir
+          {/* @ts-ignore - Radix UI typing issue with asChild */}
+          <DialogTrigger asChild>
+            <Button variant="outline" size="sm">Voir</Button>
           </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle className="flex justify-between items-center pr-6">
-                <span>{recipe.title}</span>
-                <button onClick={(e) => handleToggleFavorite(recipe.id, e)}>
-                  <Heart className={`h-5 w-5 ${isFav ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}`} />
-                </button>
-              </DialogTitle>
-              <DialogDescription>
-                Temps total : {(recipe.prepTimeMin || 0) + (recipe.cookTimeMin || 0)} min • {recipe.servings} portions • {recipe.estimatedCost ? `${recipe.estimatedCost}€ / portion` : ''}
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="flex gap-2 text-sm text-center">
-                <div className="flex-1 bg-muted p-2 rounded"><b>{recipe.calories || '-'}</b><br/>kcal</div>
-                <div className="flex-1 bg-muted p-2 rounded"><b>{recipe.protein || '-'}g</b><br/>Protéines</div>
-                <div className="flex-1 bg-muted p-2 rounded"><b>{recipe.carbs || '-'}g</b><br/>Glucides</div>
-                <div className="flex-1 bg-muted p-2 rounded"><b>{recipe.fat || '-'}g</b><br/>Lipides</div>
-              </div>
-              {recipe.instructions && (
-                <div>
-                  <h4 className="font-medium mb-2">Instructions</h4>
-                  <p className="text-sm text-muted-foreground whitespace-pre-wrap">{recipe.instructions}</p>
-                </div>
-              )}
-            </div>
+          <DialogContent className="sm:max-w-[550px]">
+            <RecipeDetail 
+              recipe={recipe} 
+              isFav={isFav} 
+              onToggleFavorite={(e) => handleToggleFavorite(recipe.id, e)} 
+            />
           </DialogContent>
         </Dialog>
       </li>
@@ -116,8 +104,24 @@ export default function NutritionPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Nutrition</h1>
-      <p className="text-muted-foreground">Découvrez des recettes saines et gérez vos repas.</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Nutrition</h1>
+          <p className="text-muted-foreground">Découvrez des recettes saines et gérez vos repas.</p>
+        </div>
+        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+          {/* @ts-ignore - Radix UI typing issue with asChild */}
+          <DialogTrigger asChild>
+            <Button>+ Nouvelle Recette</Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[600px]">
+            <RecipeForm 
+              onCancel={() => setIsFormOpen(false)} 
+              onSuccess={() => { setIsFormOpen(false); loadData(); }} 
+            />
+          </DialogContent>
+        </Dialog>
+      </div>
       
       <Tabs defaultValue="toutes" className="w-full">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
@@ -144,10 +148,10 @@ export default function NutritionPage() {
                 <Utensils className="h-5 w-5 text-primary" />
                 Livre de recettes FitLife
               </CardTitle>
-              <CardDescription>20 recettes équilibrées pré-chargées</CardDescription>
+              <CardDescription>{dbRecipes.length} recettes équilibrées disponibles</CardDescription>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2">
+              <ul className="space-y-4">
                 {filteredDbRecipes.map(renderRecipeItem)}
                 {filteredDbRecipes.length === 0 && <p className="text-sm text-muted-foreground">Aucune recette trouvée.</p>}
               </ul>
@@ -165,7 +169,7 @@ export default function NutritionPage() {
               <CardDescription>Vos plats préférés à portée de main</CardDescription>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2">
+              <ul className="space-y-4">
                 {filteredDbRecipes.filter(r => favoriteIds.includes(r.id)).map(renderRecipeItem)}
                 {filteredDbRecipes.filter(r => favoriteIds.includes(r.id)).length === 0 && (
                   <p className="text-sm text-muted-foreground">Vous n'avez pas encore de favoris.</p>
@@ -201,8 +205,9 @@ export default function NutritionPage() {
                     <div className="text-xs text-muted-foreground">{recipe.recipeYield} portion(s)</div>
                   </div>
                   <Dialog>
-                    <DialogTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-3">
-                      Voir
+                    {/* @ts-ignore - Radix UI typing issue with asChild */}
+                    <DialogTrigger asChild>
+                      <Button variant="outline" size="sm">Voir</Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>

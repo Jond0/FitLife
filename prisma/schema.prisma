@@ -21,6 +21,10 @@ model Profile {
   equipment                     String[]
   weeklyBudget                  Float
   foodPreferences               String[]
+  dietaryExclusions             String[] @default([])
+  targetWeight                  Float?
+  targetDate                    DateTime?
+  defaultSessionTime            Int?     @default(45)
   fishExceptionSmokedSalmonOnly Boolean  @default(false)
   createdAt                     DateTime @default(now())
   updatedAt                     DateTime @updatedAt
@@ -33,6 +37,16 @@ model Profile {
   supplementRecommendations SupplementRecommendation[]
   integrationSettings       IntegrationSetting[]
   favoriteRecipes           RecipeFavorite[]
+  weightEntries             WeightEntry[]
+}
+
+model WeightEntry {
+  id        String   @id @default(cuid())
+  profileId String
+  date      DateTime @default(now())
+  weightKg  Float
+
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
 }
 
 model DailyCondition {
